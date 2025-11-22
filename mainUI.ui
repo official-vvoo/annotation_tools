@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QTabWidget" name="tabWidget">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>15</y>
+      <width>1260</width>
+      <height>700</height>
+     </rect>
+    </property>
+    <property name="currentIndex">
+     <number>0</number>
+    </property>
+    <widget class="QWidget" name="LabelTab">
+     <attribute name="title">
+      <string>Label Info</string>
+     </attribute>
+     <widget class="QTextBrowser" name="labelInfoViewer">
+      <property name="geometry">
+       <rect>
+        <x>8</x>
+        <y>490</y>
+        <width>640</width>
+        <height>110</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>8</pointsize>
+       </font>
+      </property>
+     </widget>
+     <widget class="QTreeWidget" name="labelInfoTreeViewer">
+      <property name="geometry">
+       <rect>
+        <x>8</x>
+        <y>0</y>
+        <width>930</width>
+        <height>480</height>
+       </rect>
+      </property>
+      <column>
+       <property name="text">
+        <string notr="true">1</string>
+       </property>
+      </column>
+     </widget>
+     <widget class="QWidget" name="verticalLayoutWidget_2">
+      <property name="geometry">
+       <rect>
+        <x>950</x>
+        <y>0</y>
+        <width>300</width>
+        <height>480</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLabelFileBoxLayout">
+       <item>
+        <widget class="QListWidget" name="labelFileListViewer"/>
+       </item>
+       <item>
+        <layout class="QVBoxLayout" name="verticalLabelFileOptionLayout">
+         <item>
+          <layout class="QHBoxLayout" name="labelExtensionLayout">
+           <item>
+            <widget class="QLabel" name="selectedLabelExtensionLabel">
+             <property name="text">
+              <string>Label Extension</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="selectedLabelExtensionBox">
+             <item>
+              <property name="text">
+               <string>JSON</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>XML</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>TXT</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="labelFormatLayout">
+           <item>
+            <widget class="QLabel" name="selectedLabelFormatLabel">
+             <property name="text">
+              <string>Label Format</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="selectedLabelFormatBox">
+             <item>
+              <property name="text">
+               <string>CUSTOM</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>COCO</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>PASCAL</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>YOLO</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QPushButton" name="loadLabelButton">
+           <property name="text">
+            <string>Load Label</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="MaskTab">
+     <attribute name="title">
+      <string>Mask Info</string>
+     </attribute>
+     <widget class="QTextBrowser" name="maskInfoViewer">
+      <property name="geometry">
+       <rect>
+        <x>5</x>
+        <y>515</y>
+        <width>935</width>
+        <height>150</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>8</pointsize>
+       </font>
+      </property>
+     </widget>
+     <widget class="QLabel" name="imageMaskViewer">
+      <property name="geometry">
+       <rect>
+        <x>50</x>
+        <y>20</y>
+        <width>850</width>
+        <height>480</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Image</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+     <widget class="QWidget" name="verticalLayoutWidget_3">
+      <property name="geometry">
+       <rect>
+        <x>950</x>
+        <y>0</y>
+        <width>300</width>
+        <height>480</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="verticalImageFileBoxLayout">
+       <item>
+        <widget class="QListWidget" name="imageFileListViewer"/>
+       </item>
+       <item>
+        <layout class="QVBoxLayout" name="verticalImageFileOptionLayout">
+         <item>
+          <layout class="QHBoxLayout" name="labelExtensionLayout_2">
+           <item>
+            <widget class="QLabel" name="selectedLabelExtensionLabel_2">
+             <property name="text">
+              <string>Label Extension</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="selectedLabelExtensionBox_2">
+             <item>
+              <property name="text">
+               <string>JSON</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>XML</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>TXT</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="labelFormatLayout_2">
+           <item>
+            <widget class="QLabel" name="selectedLabelFormatLabel_2">
+             <property name="text">
+              <string>Label Format</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="selectedLabelFormatBox_2">
+             <item>
+              <property name="text">
+               <string>CUSTOM</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>COCO</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>PASCAL</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>YOLO</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QPushButton" name="loadImageButton">
+           <property name="text">
+            <string>Load Image</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </widget>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1280</width>
+     <height>44</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>labelFileListViewer</sender>
+   <signal>itemSelectionChanged()</signal>
+   <receiver>MainWindow</receiver>
+   <slot>image_selection_changed()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>864</x>
+     <y>124</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>883</x>
+     <y>124</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+ <slots>
+  <slot>image_selection_changed()</slot>
+ </slots>
+</ui>

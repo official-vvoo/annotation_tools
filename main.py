@@ -9,10 +9,10 @@ import cv2
 import json
 import numpy as np
 
-CONST_EXT_MASK = ".txt"
-CONST_EXT_LABEL = ".json"
-
-CONST_LIST_IMAGE = [".jpg", ".png"]
+# custom
+from utils.constants import *
+from utils.storage import Storage
+from utils.label import Label
 
 def check_path(path, make:bool=False):
     if os.path.exists(path):
@@ -30,8 +30,10 @@ def mask_bbox(image, boxes):
         xn, yn, wn, hn = [float(x) for x in box[1:]]
         pt1 = (int(xn*w-(wn*w/2)), int(yn*h-(hn*h/2)))
         pt2 = (int(xn*w+(wn*w/2)), int(yn*h+(hn*h/2)))
-        image = cv2.rectangle(image, pt1, pt2, color=(0, 0, 0))
-        image = cv2.putText(image, box[0], pt1, 1, 2, (0, 0, 0), 2)
+        # pt1 = (int(xn*w), int(yn*h))
+        # pt2 = (int(xn*w+(wn*w)), int(yn*h+(hn*h)))
+        image = cv2.rectangle(image, pt1, pt2, color=(255, 0, 0))
+        image = cv2.putText(image, box[0], pt1, 2, 3, (255, 0, 0), 2)
     
     return image
 
@@ -49,53 +51,51 @@ class MyApp(QMainWindow, Ui_MainWindow):
     def main(self):
         
         # click buttons
-        self.loadImageButton.clicked.connect(self.load_image)
-        self.loadMaskButton.clicked.connect(self.load_mask)
-        self.loadLabelButton.clicked.connect(self.load_label)
+        self.loadImageButton.clicked.connect(self.load_images)
+        self.loadLabelButton.clicked.connect(self.load_labels)
+    
 
-        self.viewBboxButton.clicked.connect(self.select_bbox_view_option)
-        self.viewSegmButton.clicked.connect(self.select_segm_view_option)
-        self.viewClasButton.clicked.connect(self.select_clas_view_option)
-
-    def load_image(self):
+    def load_images(self):
         window = QFileDialog()
+        self.imageFileListViewer.clear()
+        
         self.images_path = window.getExistingDirectory()
-        self.imageListViewer.clear()
-        self.image_list = [x for x in os.listdir(self.images_path) if os.path.splitext(x)[-1] in CONST_LIST_IMAGE ]
+        images = Storage(self.images_path)
+        images.load_file_list(ext_list=CONST_LIST_EXT_IMAGE, subdir=True)
+        self.images_list = images.get_file_list()
+        
+        for f in self.images_list:
+            self.imageFileListViewer.addItem(f)
+        
+        print(f"Success to get Image List:{len(self.images_list)}")
 
-        self.image_list.sort()
-        for f in self.image_list:
-            self.imageListViewer.addItem(f)
-
-    def load_mask(self):
-        window = QFileDialog()
-        self.masks_path = window.getExistingDirectory()
-        self.mask_list = [x for x in os.listdir(self.masks_path) if os.path.splitext(x)[-1] == CONST_EXT_MASK]
     
-    def load_label(self):
+    def load_labels(self):
         window = QFileDialog()
-        labels_path = window.getOpenFileName()
-        if os.path.splitext(labels_path)[-1] == CONST_EXT_LABEL:
-            self.labels_path = labels_path
-            with open(self.labels_path, 'r+') as f:
-                self.label = json.loads(f)
+        
+        # reset label File List Viewer
+        self.labelFileListViewer.clear()
+        
+        # get label extension from label extension box
+        self.label_ext = CONST_DICT_EXT[self.selectedLabelExtensionBox.currentText()]
+        print(f"[Label Info] select label extension: {self.label_ext}")
+        
+        # get label directory from load label button
+        self.labels_path = window.getExistingDirectory()
+        labels = Storage(self.labels_path)
+        labels.load_file_list(ext_list=[self.label_ext], subdir=True)
+        self.labels_list = labels.get_file_list()
+        
+        for f in self.labels_list:
+            self.labelFileListViewer.addItem(f)
+
+        print(f"[Label Info] success to get Label List:{len(self.labels_list)}")
     
-    def select_bbox_view_option(self):
-        self.view_option = "bbox"
-        print(self.view_option)
-
-    def select_segm_view_option(self):
-        self.view_option = "segmentation"
-        print(self.view_option)
-
-    def select_clas_view_option(self):
-        self.view_option = "class"
-        print(self.view_option)
-
     def select_image_masks(self, image_name):
-        masks_name = image_name.replace(os.path.splitext(image_name)[-1], CONST_EXT_MASK)
-        self.mask_path = os.path.join(self.masks_path, masks_name)
+        masks_name = os.path.basename(image_name).replace(os.path.splitext(image_name)[-1], CONST_EXT_MASK)
+        self.mask_path = os.path.join(self.masks_path, [x for x in self.mask_list if masks_name in x][0])
         if os.path.exists(self.mask_path) == False:
+            print(f"Can't foind mask data: {self.mask_path}")
             self.mask_path = None
             return False
         
@@ -137,20 +137,30 @@ class MyApp(QMainWindow, Ui_MainWindow):
         self.imageLabelViewer.setPixmap(QPixmap.fromImage(qImg))
         self.imageLabelViewer.setScaledContents(True)
 
-    def image_selection_changed(self):
-        image_name = self.imageListViewer.currentItem().text()
-        print(os.path.join(self.images_path, image_name))
-        image = cv2.imread(os.path.join(self.images_path, image_name))
-        image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-    
-        ## display image in Mask Info tab
-        if self.tabWidget.currentWidget().objectName() == self.MaskTab.objectName():
-            self.display_image_with_masks(image_name, image)
+    def label_selection_changed(self):
+        label_name = self.labelFileListViewer.currentItem().text()
+        print(f"[Label Info] select label file: {label_name}")
 
-        ## display image in Label Info tab
-        if self.tabWidget.currentWidget().objectName() == self.LabelTab.objectName():
-        # self.imageLabelViewer.setPixmap(QPixmap(os.path.join(self.images_path, image_name)))
-            self.display_image_with_labels(image_name, image)
+        label = Label(os.path.join(self.labels_path, label_name))
+        print(label.label_dict)
+
+
+
+    # def image_selection_changed(self):
+    #     image_name = self.imageListViewer.currentItem().text()
+    #     print(os.path.join(self.images_path, image_name))
+    #     image = cv2.imread(os.path.join(self.images_path, image_name))
+    #     image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+    #     image = cv2.resize(image, (640, int(image.shape[1]*640 / image.shape[0])))
+    
+        # ## display image in Mask Info tab
+        # if self.tabWidget.currentWidget().objectName() == self.MaskTab.objectName():
+        #     self.display_image_with_masks(image_name, image)
+
+        # ## display image in Label Info tab
+        # if self.tabWidget.currentWidget().objectName() == self.LabelTab.objectName():
+        # # self.imageLabelViewer.setPixmap(QPixmap(os.path.join(self.images_path, image_name)))
+        #     self.display_image_with_labels(image_name, image)
     
     # press keybaord
     def keyPressEvent(self, e):
